@@ -1,12 +1,12 @@
 <section class="nc-wrapper">
 
   <header class="page-header">
-    <h2>No conformidades</h2>
+    <h2>Hallazgos</h2>
     @if (puedeEscribir) {
       <div class="botonera">
         <button mat-flat-button color="primary" (click)="nueva()">
           <mat-icon>report_problem</mat-icon>
-          Abrir no conformidad
+          Abrir hallazgo
         </button>
       </div>
     }
@@ -116,11 +116,11 @@
 
           @if (puedeValidar && n.estado === 'PENDIENTE') {
             <button mat-icon-button class="btn-validar" (click)="validar(n)"
-                    matTooltip="Validar: sí es una no conformidad">
+                    matTooltip="Validar: sí es un hallazgo">
               <mat-icon>check_circle</mat-icon>
             </button>
             <button mat-icon-button class="btn-rechazar" (click)="rechazar(n)"
-                    matTooltip="No procede: no era una no conformidad">
+                    matTooltip="No procede: no era un hallazgo">
               <mat-icon>do_not_disturb_on</mat-icon>
             </button>
           }
@@ -146,7 +146,7 @@
     </table>
 
     @if (!cargando() && todas().length === 0) {
-      <p class="vacio">No hay no conformidades con esos filtros.</p>
+      <p class="vacio">No hay hallazgos con esos filtros.</p>
     }
   </div>
 </section>

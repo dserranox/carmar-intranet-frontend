@@ -164,7 +164,7 @@ export class NoConformidadFormComponent implements OnInit {
       },
       error: err => {
         this.cargando.set(false);
-        this.snack.open(err?.error?.message || 'No se pudo abrir la no conformidad', 'OK', { duration: 5000 });
+        this.snack.open(err?.error?.message || 'No se pudo abrir el hallazgo', 'OK', { duration: 5000 });
         this.router.navigate(['/no-conformidades']);
       }
     });
@@ -174,7 +174,7 @@ export class NoConformidadFormComponent implements OnInit {
     this.servicio.borradorDeKo(rccId).subscribe({
       next: b => {
         if (b.ncfExistente) {
-          this.snack.open(`Ese KO ya tiene la no conformidad N° ${b.numeroExistente}`, 'OK', { duration: 5000 });
+          this.snack.open(`Ese KO ya tiene el hallazgo N° ${b.numeroExistente}`, 'OK', { duration: 5000 });
           this.router.navigate(['/no-conformidades', b.ncfExistente]);
           return;
         }
@@ -186,7 +186,7 @@ export class NoConformidadFormComponent implements OnInit {
           ejecucion: 'PENDIENTE', responsables: []
         });
       },
-      error: err => this.snack.open(err?.error?.message || 'No se pudo preparar la no conformidad',
+      error: err => this.snack.open(err?.error?.message || 'No se pudo preparar el hallazgo',
         'OK', { duration: 5000 })
     });
   }
@@ -224,7 +224,7 @@ export class NoConformidadFormComponent implements OnInit {
         this.guardando.set(false);
         const eraNueva = this.esNueva();
         this.nc.set({ ...guardada, responsables: guardada.responsables ?? [] });
-        this.snack.open(eraNueva ? `No conformidad N° ${guardada.numero} abierta` : 'Cambios guardados',
+        this.snack.open(eraNueva ? `Hallazgo N° ${guardada.numero} abierto` : 'Cambios guardados',
           'OK', { duration: 3000 });
         if (eraNueva) {
           this.router.navigate(['/no-conformidades', guardada.ncfId], { replaceUrl: true });
@@ -240,7 +240,7 @@ export class NoConformidadFormComponent implements OnInit {
   cerrar(): void {
     this.dialog.open(ConfirmDialogComponent, {
       data: {
-        titulo: 'Cerrar la no conformidad',
+        titulo: 'Cerrar el hallazgo',
         mensaje: `Al cerrar la N° ${this.nc().numero} deja de poder editarse y queda el formulario FQ-02 para descargar.`,
         botonConfirmar: 'Cerrar',
         botonCancelar: 'Volver'
@@ -250,7 +250,7 @@ export class NoConformidadFormComponent implements OnInit {
       this.servicio.cerrar(this.nc().ncfId!).subscribe({
         next: cerrada => {
           this.nc.set({ ...cerrada, responsables: cerrada.responsables ?? [] });
-          this.snack.open('No conformidad cerrada', 'OK', { duration: 3000 });
+          this.snack.open('Hallazgo cerrado', 'OK', { duration: 3000 });
         },
         error: err => this.snack.open(err?.error?.message || 'No se pudo cerrar', 'OK', { duration: 8000 })
       });
@@ -258,12 +258,12 @@ export class NoConformidadFormComponent implements OnInit {
   }
 
   reabrir(): void {
-    const motivo = prompt('¿Por qué se reabre la no conformidad?');
+    const motivo = prompt('¿Por qué se reabre el hallazgo?');
     if (!motivo?.trim()) return;
     this.servicio.reabrir(this.nc().ncfId!, motivo.trim()).subscribe({
       next: abierta => {
         this.nc.set({ ...abierta, responsables: abierta.responsables ?? [] });
-        this.snack.open('No conformidad reabierta', 'OK', { duration: 3000 });
+        this.snack.open('Hallazgo reabierto', 'OK', { duration: 3000 });
       },
       error: err => this.snack.open(err?.error?.message || 'No se pudo reabrir', 'OK', { duration: 6000 })
     });
@@ -275,7 +275,7 @@ export class NoConformidadFormComponent implements OnInit {
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `FQ-02 NO CONFORMIDAD N${this.nc().numero} ${this.nc().tipo === 'INTERNA' ? 'Interna' : 'Externa'}.docx`;
+        a.download = `FQ-02 HALLAZGO N${this.nc().numero} ${this.nc().tipo === 'INTERNA' ? 'Interna' : 'Externa'}.docx`;
         a.click();
         URL.revokeObjectURL(url);
       },
@@ -298,7 +298,7 @@ export class NoConformidadFormComponent implements OnInit {
     if (!archivo) return;
 
     if (this.esNueva()) {
-      this.snack.open('Guardá primero la no conformidad y después sumá las fotos', 'OK', { duration: 5000 });
+      this.snack.open('Guardá primero el hallazgo y después sumá las fotos', 'OK', { duration: 5000 });
       return;
     }
 

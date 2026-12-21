@@ -28,13 +28,13 @@ import { MotivoDialogComponent, MotivoDialogData } from '../../shared/motivo-dia
             MatTooltipModule, MatProgressSpinnerModule],
   template: `
     <h2 mat-dialog-title>
-      No conformidades esperando validación
+      Hallazgos esperando validación
     </h2>
 
     <mat-dialog-content>
       <p class="nota">
-        Alguien las reportó y todavía no cuentan en los indicadores. Confirmá las que
-        realmente son una no conformidad; las que no, quedan registradas como no
+        Alguien los reportó y todavía no cuentan en los indicadores. Confirmá los que
+        realmente son un hallazgo; los que no, quedan registrados como no
         procedentes con tu motivo.
       </p>
 

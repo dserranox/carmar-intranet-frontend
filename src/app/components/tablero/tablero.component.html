@@ -350,7 +350,7 @@
 
       <div class="tarjeta" [class.alerta]="t.ncAbiertas > 0">
         <span class="numero">{{ t.ncAbiertas }}</span>
-        <span class="rotulo">no conformidades abiertas</span>
+        <span class="rotulo">hallazgos abiertos</span>
         <span class="pie">
           @if (t.ncAntiguedadDias) { la más vieja lleva {{ t.ncAntiguedadDias }} días de promedio · }
           {{ t.ncCerradas }} cerradas en el período

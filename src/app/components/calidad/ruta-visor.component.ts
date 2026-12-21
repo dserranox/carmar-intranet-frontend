@@ -74,6 +74,25 @@ export class RutaVisorComponent implements OnInit, OnDestroy {
     return (c?.items ?? []).filter(i => i.resultado === 'PENDIENTE').length;
   });
 
+  /**
+   * Si la orden abierta tiene algún punto en KO, mirando lo que hay en pantalla
+   * y no lo que dijo el servidor.
+   *
+   * El panel de causa y acción colgaba de `control().resultado`, que recién
+   * cambia cuando el servidor contesta. Pero el servidor se niega a guardar un
+   * KO sin causa, así que el panel para escribirla no aparecía nunca: se marcaba
+   * el KO, saltaba «Poné la causa» y no había dónde ponerla. La recorrida
+   * quedaba trabada sin salida.
+   *
+   * Es la misma regla que aplica el servidor: un punto en KO y el control es KO.
+   */
+  hayKo = computed(() => {
+    const r = this.ruta();
+    const id = this.seleccionadoId();
+    const c = r?.controles?.find(x => x.rccId === id) ?? r?.controles?.[0];
+    return (c?.items ?? []).some(i => i.resultado === 'KO');
+  });
+
   ngOnInit(): void {
     const id = Number(this.rutaActiva.snapshot.paramMap.get('rcaId'));
     this.cargar(id);
@@ -200,13 +219,7 @@ export class RutaVisorComponent implements OnInit, OnDestroy {
       next: actualizada => {
         this.guardando.set(false);
         this.ruta.set(actualizada);
-        const guardado = actualizada.controles?.find(x => x.rccId === c.rccId);
-        // Un KO tiene que terminar en una no conformidad: se ofrece abrirla ahí mismo.
-        if (guardado?.resultado === 'KO') {
-          this.ofrecerNoConformidad(guardado);
-        } else {
-          this.snack.open(`Plan ${c.nroPlan} guardado`, 'OK', { duration: 2500 });
-        }
+        this.snack.open(`Plan ${c.nroPlan} guardado`, 'OK', { duration: 2500 });
       },
       error: err => {
         this.guardando.set(false);
@@ -215,33 +228,11 @@ export class RutaVisorComponent implements OnInit, OnDestroy {
     });
   }
 
-  /**
-   * Un KO no puede quedar solo anotado: da lugar a una no conformidad interna.
-   * El formulario se abre precargado y la persona lo revisa antes de confirmar.
-   */
-  private ofrecerNoConformidad(control: ControlRuta): void {
-    this.dialog.open(ConfirmDialogComponent, {
-      disableClose: true,
-      data: {
-        titulo: 'Abrir no conformidad',
-        mensaje: `El plan ${control.nroPlan} quedó KO. Corresponde abrir una no conformidad interna: `
-               + 'el formulario se abre con lo que ya cargaste.',
-        botonConfirmar: 'Abrir no conformidad',
-        botonCancelar: 'Más tarde'
-      }
-    }).afterClosed().subscribe(ok => {
-      if (!ok) {
-        this.snack.open('Quedó pendiente abrir la no conformidad de ese KO', 'OK', { duration: 5000 });
-        return;
-      }
-      this.ruteador.navigate(['/no-conformidades/nueva'], { queryParams: { rccId: control.rccId } });
-    });
-  }
-
-  /** Desde la lista, para el KO que se dejó para después. */
-  abrirNoConformidad(control: ControlRuta): void {
-    this.ruteador.navigate(['/no-conformidades/nueva'], { queryParams: { rccId: control.rccId } });
-  }
+  // La recorrida ya no empuja a abrir una no conformidad.
+  //
+  // Un KO queda registrado en el control y se avisa, pero no todo KO termina en
+  // una NC: muchos se resuelven en el momento. Quién abre una NC y cuándo lo
+  // decide la persona, desde la pantalla de No conformidades.
 
   // ==================== Cerrar ====================
 

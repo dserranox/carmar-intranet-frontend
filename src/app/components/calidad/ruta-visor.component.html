@@ -158,18 +158,19 @@
 
                 <input class="obs" type="text" [(ngModel)]="item.observaciones"
                        [disabled]="soloLectura()"
-                       [placeholder]="item.resultado === 'KO' ? 'Qué pasó (obligatorio)' : 'Observaciones'" />
+                       [placeholder]="item.resultado === 'KO' ? 'Qué pasó' : 'Observaciones'" />
               </div>
             }
           </div>
 
           <!-- Con todo OK no se pide nada más. Con un KO sí: sin causa ni acción,
                el control queda en «algo salió mal» y no sirve para nada después. -->
-          @if (c.resultado === 'KO') {
+          @if (hayKo()) {
             <div class="bloque-ko">
               <span class="titulo-ko">
                 <mat-icon>priority_high</mat-icon>
                 Qué pasó y qué se hizo
+                <em class="opcional">si todavía no se sabe, se puede dejar vacío</em>
               </span>
               <mat-form-field appearance="outline">
                 <mat-label>Causa</mat-label>
@@ -202,14 +203,6 @@
                 <mat-icon>check_circle</mat-icon>
                 completo
               </span>
-            }
-
-            @if (c.resultado === 'KO' && !soloLectura()) {
-              <button mat-stroked-button class="abrir-nc" (click)="abrirNoConformidad(c)"
-                      matTooltip="Abrir la no conformidad de este KO">
-                <mat-icon>report_problem</mat-icon>
-                No conformidad
-              </button>
             }
 
             @if (!soloLectura()) {

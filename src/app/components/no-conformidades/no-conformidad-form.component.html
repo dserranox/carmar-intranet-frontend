@@ -6,8 +6,8 @@
     </button>
     <div class="titulo">
       <h2>
-        @if (esNueva()) { Nueva no conformidad }
-        @else { No conformidad N° {{ nc().numero }} }
+        @if (esNueva()) { Nuevo hallazgo }
+        @else { Hallazgo N° {{ nc().numero }} }
       </h2>
       <span class="sub">
         @if (!esNueva()) {
@@ -49,7 +49,7 @@
 
   <!-- ---------------------------------------------- cabecera del formulario -->
   <div class="bloque">
-    <h3>Datos de la no conformidad</h3>
+    <h3>Datos del hallazgo</h3>
     <div class="grilla">
       <app-select-buscable label="Tipo" [conTodos]="false" [opciones]="opcionesTipo"
                            [ngModel]="nc().tipo" (ngModelChange)="cambiarTipo($event)"

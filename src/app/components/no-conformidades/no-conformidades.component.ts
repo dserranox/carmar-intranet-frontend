@@ -80,8 +80,8 @@ export class NoConformidadesComponent implements OnInit {
     this.dialog.open(ConfirmDialogComponent, {
       width: '460px',
       data: {
-        titulo: `Validar la no conformidad N° ${nc.numero}`,
-        mensaje: 'Confirmás que esto es una no conformidad. A partir de ahora cuenta en los '
+        titulo: `Validar el hallazgo N° ${nc.numero}`,
+        mensaje: 'Confirmás que esto es un hallazgo. A partir de ahora cuenta en los '
                + 'indicadores y se avisa al resto. ¿Seguimos?',
         botonConfirmar: 'Validar',
         botonCancelar: 'Volver',
@@ -90,7 +90,7 @@ export class NoConformidadesComponent implements OnInit {
     }).afterClosed().subscribe(ok => {
       if (!ok) return;
       this.servicio.validar(nc.ncfId!).subscribe({
-        next: () => { this.snack.open('No conformidad validada', 'OK', { duration: 3000 }); this.cargar(); },
+        next: () => { this.snack.open('Hallazgo validado', 'OK', { duration: 3000 }); this.cargar(); },
         error: err => this.snack.open(err?.error?.message || 'No se pudo validar', 'OK', { duration: 5000 })
       });
     });
@@ -118,8 +118,8 @@ export class NoConformidadesComponent implements OnInit {
   anular(nc: NoConformidad): void {
     this.dialog.open<MotivoDialogComponent, MotivoDialogData, string>(MotivoDialogComponent, {
       data: {
-        titulo: `Anular la no conformidad N° ${nc.numero}`,
-        nota: 'Para una NC mal cargada o repetida. No se borra y el número queda reservado: '
+        titulo: `Anular el hallazgo N° ${nc.numero}`,
+        nota: 'Para uno mal cargado o repetido. No se borra y el número queda reservado: '
             + 'va a seguir estando a la vista, anulada y con tu motivo.',
         etiqueta: 'Por qué se anula',
         botonConfirmar: 'Anular',
@@ -129,7 +129,7 @@ export class NoConformidadesComponent implements OnInit {
     }).afterClosed().subscribe(motivo => {
       if (!motivo) return;
       this.servicio.anular(nc.ncfId!, motivo).subscribe({
-        next: () => { this.snack.open('No conformidad anulada', 'OK', { duration: 3000 }); this.cargar(); },
+        next: () => { this.snack.open('Hallazgo anulado', 'OK', { duration: 3000 }); this.cargar(); },
         error: err => this.snack.open(err?.error?.message || 'No se pudo anular', 'OK', { duration: 5000 })
       });
     });
@@ -154,7 +154,7 @@ export class NoConformidadesComponent implements OnInit {
       next: lista => { this.cargando.set(false); this.todas.set(lista); },
       error: () => {
         this.cargando.set(false);
-        this.snack.open('No se pudieron cargar las no conformidades', 'OK', { duration: 4000 });
+        this.snack.open('No se pudieron cargar los hallazgos', 'OK', { duration: 4000 });
       }
     });
   }
@@ -190,7 +190,7 @@ export class NoConformidadesComponent implements OnInit {
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `FQ-02 NO CONFORMIDAD N${nc.numero} ${nc.tipo === 'INTERNA' ? 'Interna' : 'Externa'}.docx`;
+        a.download = `FQ-02 HALLAZGO N${nc.numero} ${nc.tipo === 'INTERNA' ? 'Interna' : 'Externa'}.docx`;
         a.click();
         URL.revokeObjectURL(url);
       },

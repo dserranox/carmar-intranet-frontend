@@ -20,7 +20,10 @@ export const MENU: EntradaDeMenu[] = [
   { etiqueta: 'CORTE',            ruta: '/corte',            permiso: 'CORTE:READ' },
   { etiqueta: 'PICKING',          ruta: '/picking',          permiso: 'PICKING:READ' },
   { etiqueta: 'CALIDAD',          ruta: '/calidad',          permiso: 'CALIDAD:READ' },
-  { etiqueta: 'NO CONFORMIDADES', ruta: '/no-conformidades', permiso: 'NOCONFORMIDADES:READ' },
+  // En planta se les dice hallazgos. La dirección y el permiso siguen diciendo
+  // «no conformidades»: cambiarlos obligaría a migrar la base y a reasignar los
+  // permisos en producción sin que nadie lo note en pantalla.
+  { etiqueta: 'HALLAZGOS', ruta: '/no-conformidades', permiso: 'NOCONFORMIDADES:READ' },
   { etiqueta: 'OPERARIOS',        ruta: '/admin/operarios',  permiso: 'ASIGNACIONES:READ_ALL' },
   { etiqueta: 'USUARIOS',         ruta: '/admin/usuarios',   permiso: 'USUARIOS:READ' }
 ];
