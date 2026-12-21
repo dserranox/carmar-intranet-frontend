@@ -190,7 +190,7 @@ export class NoConformidadesComponent implements OnInit {
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `FQ-02 HALLAZGO N${nc.numero} ${nc.tipo === 'INTERNA' ? 'Interna' : 'Externa'}.docx`;
+        a.download = `HALLAZGO N${nc.numero} ${nc.tipo === 'INTERNA' ? 'Interna' : 'Externa'}.docx`;
         a.click();
         URL.revokeObjectURL(url);
       },
